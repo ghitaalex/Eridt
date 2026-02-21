@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletRequestWrapper;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -22,6 +23,11 @@ public class AuthenticationFIlter extends OncePerRequestFilter {
         String path = request.getRequestURI();
 
         if (path.startsWith("/auth")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        if (path.startsWith("/suberidts") && request.getMethod().equals("GET")) {
             filterChain.doFilter(request, response);
             return;
         }
@@ -51,6 +57,23 @@ public class AuthenticationFIlter extends OncePerRequestFilter {
                     return String.valueOf(userId);
                 }
                 return super.getHeader(name);
+            }
+
+            @Override
+            public java.util.Enumeration<String> getHeaders(String name) {
+                if ("X-Auth-User".equalsIgnoreCase(name))
+                    return java.util.Collections.enumeration(java.util.Collections.singletonList(username));
+                if ("X-Auth-User-Id".equalsIgnoreCase(name))
+                    return java.util.Collections.enumeration(java.util.Collections.singletonList(String.valueOf(userId)));
+                return super.getHeaders(name);
+            }
+
+            @Override
+            public java.util.Enumeration<String> getHeaderNames() {
+                java.util.List<String> names = java.util.Collections.list(super.getHeaderNames());
+                names.add("X-Auth-User");
+                names.add("X-Auth-User-Id");
+                return java.util.Collections.enumeration(names);
             }
         };
 
