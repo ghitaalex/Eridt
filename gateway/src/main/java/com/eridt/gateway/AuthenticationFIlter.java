@@ -39,12 +39,16 @@ public class AuthenticationFIlter extends OncePerRequestFilter {
         }
 
         String username = jwtUtil.getUserFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         HttpServletRequestWrapper wrappedRequest = new HttpServletRequestWrapper(request) {
             @Override
             public String getHeader(String name) {
                 if ("X-Auth-User".equals(name)) {
                     return username;
+                }
+                if ("X-Auth-User-Id".equals(name)) {
+                    return String.valueOf(userId);
                 }
                 return super.getHeader(name);
             }

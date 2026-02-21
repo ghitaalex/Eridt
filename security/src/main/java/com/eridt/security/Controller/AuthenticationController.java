@@ -38,7 +38,9 @@ public class AuthenticationController {
         );
 
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-        return jwtUtil.generateToken(userDetails.getUsername());
+
+        User userDb = userRepository.findByUsername(user.getUserame());
+        return jwtUtil.generateToken(userDetails.getUsername(), userDb.getId());
     }
 
     @PostMapping("/signup")

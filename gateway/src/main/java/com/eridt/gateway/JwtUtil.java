@@ -43,6 +43,13 @@ public class JwtUtil {
                 .getSubject();
     }
 
+    public Long extractUserId(String token) {
+        return Jwts.parser().verifyWith(key).build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .get("userId", Long.class);
+    }
+
     public boolean validatejwtToken(String token) {
         try {
             Jwts.parser().verifyWith(key).build().parseClaimsJws(token);
