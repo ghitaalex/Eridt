@@ -1,7 +1,10 @@
 package com.eridt.core.suberidt;
 
-import jakarta.annotation.Nullable;
+import com.eridt.core.post.Post;
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Suberidt {
@@ -17,6 +20,9 @@ public class Suberidt {
 
     @Column(name = "owner_name")
     private String ownerName;
+
+    @OneToMany(mappedBy = "suberidt", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Post> posts= new ArrayList<>();
 
     public Suberidt() {}
 
@@ -66,5 +72,13 @@ public class Suberidt {
 
     public void setOwnerName(String ownerName) {
         this.ownerName = ownerName;
+    }
+
+    public List<Post> getPosts() {
+        return posts;
+    }
+
+    public void setPosts(List<Post> posts) {
+        this.posts = posts;
     }
 }

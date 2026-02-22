@@ -1,10 +1,14 @@
 package com.eridt.core.post;
 
+import com.eridt.core.comment.Comment;
+import com.eridt.core.post.reaction.Reaction;
 import com.eridt.core.suberidt.Suberidt;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "posts")
@@ -29,6 +33,11 @@ public class Post {
     @JoinColumn(name = "suberidt_id")
     private Suberidt suberidt;
 
+    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Comment> comments = new ArrayList<>();
+
+    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Reaction> reactions = new ArrayList<>();
     public Post() {}
 
     public Post(String title, String content, Long authorId, String authorName, Suberidt suberidt) {
@@ -93,5 +102,21 @@ public class Post {
 
     public void setSuberidt(Suberidt suberidt) {
         this.suberidt = suberidt;
+    }
+
+    public List<com.eridt.core.comment.Comment> getComments() {
+        return comments;
+    }
+
+    public void setComments(List<com.eridt.core.comment.Comment> comments) {
+        this.comments = comments;
+    }
+
+    public List<Reaction> getReactions() {
+        return reactions;
+    }
+
+    public void setReactions(List<Reaction> reactions) {
+        this.reactions = reactions;
     }
 }
