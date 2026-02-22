@@ -18,9 +18,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/auth")
 public class AuthenticationController {
     private final PasswordEncoder passwordEncoder;
-    private AuthenticationManager authenticationManager;
-    private UserRepository userRepository;
-    private JwtUtil jwtUtil;
+    private final AuthenticationManager authenticationManager;
+    private final UserRepository userRepository;
+    private final JwtUtil jwtUtil;
 
 
     @Autowired
