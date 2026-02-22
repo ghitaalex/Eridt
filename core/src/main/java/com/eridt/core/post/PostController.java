@@ -2,6 +2,7 @@ package com.eridt.core.post;
 
 import com.eridt.core.post.dtos.PostRequestDTO;
 import com.eridt.core.post.dtos.PostResponseDTO;
+import com.eridt.core.post.reaction.dtos.ReactionRequestDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,5 +33,11 @@ public class PostController {
     @GetMapping("/all")
     public ResponseEntity<List<PostResponseDTO>> getAllPosts(@PathVariable Long suberidtId) {
         return ResponseEntity.ok(postService.getAllPosts(suberidtId));
+    }
+
+    @PostMapping("/{postId}/react")
+    public ResponseEntity<String> react(@PathVariable Long suberidtId, @PathVariable Long postId, @RequestBody ReactionRequestDTO reactionRequestDTO,
+                        @RequestHeader("X-Auth-User-Id") Long userId) {
+        return ResponseEntity.ok(postService.addReaction(reactionRequestDTO, postId, userId ));
     }
 }

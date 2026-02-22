@@ -2,19 +2,26 @@ package com.eridt.core.post;
 
 import com.eridt.core.post.dtos.PostRequestDTO;
 import com.eridt.core.post.dtos.PostResponseDTO;
+import com.eridt.core.post.reaction.Reaction;
+import com.eridt.core.post.reaction.ReactionRepository;
+import com.eridt.core.post.reaction.ReactionType;
+import com.eridt.core.post.reaction.dtos.ReactionRequestDTO;
 import com.eridt.core.suberidt.Suberidt;
 import com.eridt.core.suberidt.SuberidtRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PostService {
     private final PostRepository postRepository;
     private final SuberidtRepository suberidtRepository;
-    public PostService(PostRepository postRepository, SuberidtRepository suberidtRepository) {
+    private final ReactionRepository reactionRepository;
+    public PostService(PostRepository postRepository, SuberidtRepository suberidtRepository, ReactionRepository reactionRepository) {
         this.postRepository = postRepository;
         this.suberidtRepository = suberidtRepository;
+        this.reactionRepository = reactionRepository;
     }
 
     public PostResponseDTO createPost(PostRequestDTO postRequestDTO, Long suberidtId, Long authorId, String authorName) {
@@ -29,7 +36,7 @@ public class PostService {
 
         Post savedPost = postRepository.save(post);
         return new PostResponseDTO(savedPost.getId(), savedPost.getTitle(), savedPost.getContent(), savedPost.getAuthorName(),
-                savedPost.getSuberidt().getName(), savedPost.getCreatedAt());
+                savedPost.getSuberidt().getName(), savedPost.getCreatedAt(), 0 , 0, 0);
     }
 
     public void deletePost(Long postId, Long requesterId) {
@@ -42,15 +49,45 @@ public class PostService {
 
     public List<PostResponseDTO> getAllPosts(Long suberidtId) {
         List<Post> posts = postRepository.findBySuberidtId(suberidtId);
-        return posts.stream().map(
-                post -> new PostResponseDTO(
-                        post.getId(),
-                        post.getTitle(),
-                        post.getContent(),
-                        post.getAuthorName(),
-                        post.getSuberidt().getName(),
-                        post.getCreatedAt()
-                )
-        ).toList();
+
+        return posts.stream().map(post -> {
+
+            long good = reactionRepository.countByPostIdAndReactionType(post.getId(), ReactionType.GOOD);
+            long bad = reactionRepository.countByPostIdAndReactionType(post.getId(), ReactionType.BAD);
+            long what = reactionRepository.countByPostIdAndReactionType(post.getId(), ReactionType.WHAT);
+
+            return new PostResponseDTO(
+                    post.getId(),
+                    post.getTitle(),
+                    post.getContent(),
+                    post.getAuthorName(),
+                    post.getSuberidt().getName(),
+                    post.getCreatedAt(),
+                    good,
+                    bad,
+                    what
+            );
+        }).toList();
+    }
+
+    public String addReaction(ReactionRequestDTO reactionRequestDTO, Long postId, Long userId) {
+        Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
+        Optional<Reaction> existingReactionOpt = reactionRepository.findByPostIdAndUserId(postId, userId);
+        if (existingReactionOpt.isPresent()) {
+            Reaction reaction = existingReactionOpt.get();
+
+            if (reaction.getReactionType() == reactionRequestDTO.reaction()){
+                reactionRepository.delete(reaction);
+                return "Reaction has been deleted";
+            } else {
+                reaction.setReactionType(reactionRequestDTO.reaction());
+                reactionRepository.save(reaction);
+                return "Reaction has been updated to " + reaction.getReactionType();
+            }
+        } else {
+            Reaction reaction = new Reaction(post, userId, reactionRequestDTO.reaction());
+            reactionRepository.save(reaction);
+            return "Reaction has been added as " + reaction.getReactionType();
+        }
     }
 }
