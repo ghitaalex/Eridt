@@ -2,12 +2,9 @@ package com.eridt.core.comment;
 
 import com.eridt.core.comment.dtos.CommentRequestDto;
 import com.eridt.core.comment.dtos.CommentResponseDTO;
-import com.eridt.core.comment.reaction.ReactionRepository;
 import com.eridt.core.post.Post;
 import com.eridt.core.post.PostRepository;
-import com.eridt.core.comment.reaction.Reaction;
-import com.eridt.core.comment.reaction.dtos.ReactionRequestDTO;
-import com.eridt.core.comment.reaction.ReactionType;
+import com.eridt.core.reaction.*;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,7 +15,7 @@ public class CommentService {
     private final CommentRepository commentRepository;
     private final PostRepository postRepository;
     private final ReactionRepository reactionRepository;
-    public CommentService(CommentRepository commentRepository, PostRepository postRepository, ReactionRepository reactionRepository) {
+    public CommentService(CommentRepository commentRepository, PostRepository postRepository,ReactionRepository reactionRepository) {
         this.commentRepository = commentRepository;
         this.postRepository = postRepository;
         this.reactionRepository = reactionRepository;

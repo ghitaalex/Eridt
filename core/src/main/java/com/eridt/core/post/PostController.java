@@ -2,7 +2,7 @@ package com.eridt.core.post;
 
 import com.eridt.core.post.dtos.PostRequestDTO;
 import com.eridt.core.post.dtos.PostResponseDTO;
-import com.eridt.core.post.reaction.dtos.ReactionRequestDTO;
+import com.eridt.core.reaction.ReactionRequestDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

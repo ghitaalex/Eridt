@@ -1,7 +1,8 @@
 package com.eridt.core.post;
 
 import com.eridt.core.comment.Comment;
-import com.eridt.core.post.reaction.Reaction;
+import com.eridt.core.membership.SuberidtMembership;
+import com.eridt.core.reaction.Reaction;
 import com.eridt.core.suberidt.Suberidt;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -39,6 +40,12 @@ public class Post {
     @OneToMany(mappedBy = "post", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Reaction> reactions = new ArrayList<>();
     public Post() {}
+
+    @OneToMany(mappedBy = "suberidt", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<SuberidtMembership> members = new ArrayList<>();
+
+    public List<SuberidtMembership> getMembers() { return members; }
+    public void setMembers(List<SuberidtMembership> members) { this.members = members; }
 
     public Post(String title, String content, Long authorId, String authorName, Suberidt suberidt) {
         this.title = title;

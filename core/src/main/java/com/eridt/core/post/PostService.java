@@ -2,10 +2,7 @@ package com.eridt.core.post;
 
 import com.eridt.core.post.dtos.PostRequestDTO;
 import com.eridt.core.post.dtos.PostResponseDTO;
-import com.eridt.core.post.reaction.Reaction;
-import com.eridt.core.post.reaction.ReactionRepository;
-import com.eridt.core.post.reaction.ReactionType;
-import com.eridt.core.post.reaction.dtos.ReactionRequestDTO;
+import com.eridt.core.reaction.*;
 import com.eridt.core.suberidt.Suberidt;
 import com.eridt.core.suberidt.SuberidtRepository;
 import org.springframework.stereotype.Service;

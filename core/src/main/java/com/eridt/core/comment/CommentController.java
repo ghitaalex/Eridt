@@ -2,7 +2,7 @@ package com.eridt.core.comment;
 
 import com.eridt.core.comment.dtos.CommentRequestDto;
 import com.eridt.core.comment.dtos.CommentResponseDTO;
-import com.eridt.core.comment.reaction.dtos.ReactionRequestDTO;
+import com.eridt.core.reaction.ReactionRequestDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

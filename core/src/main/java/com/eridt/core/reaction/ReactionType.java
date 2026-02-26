@@ -1,5 +1,4 @@
-package com.eridt.core.post.reaction;
-
+package com.eridt.core.reaction;
 public enum ReactionType {
     GOOD,
     BAD,
