@@ -87,4 +87,27 @@ public class PostService {
             return "Reaction has been added as " + reaction.getReactionType();
         }
     }
+
+    public List<PostResponseDTO> getFeed(Long userId){
+        List<Post> posts = postRepository.getPersonalizedFeedForUser(userId);
+
+        return posts.stream().map(post -> {
+
+            long good = reactionRepository.countByPostIdAndReactionType(post.getId(), ReactionType.GOOD);
+            long bad = reactionRepository.countByPostIdAndReactionType(post.getId(), ReactionType.BAD);
+            long what = reactionRepository.countByPostIdAndReactionType(post.getId(), ReactionType.WHAT);
+
+            return new PostResponseDTO(
+                    post.getId(),
+                    post.getTitle(),
+                    post.getContent(),
+                    post.getAuthorName(),
+                    post.getSuberidt().getName(),
+                    post.getCreatedAt(),
+                    good,
+                    bad,
+                    what
+            );
+        }).toList();
+    }
 }

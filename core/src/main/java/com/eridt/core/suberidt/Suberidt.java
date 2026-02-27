@@ -1,5 +1,6 @@
 package com.eridt.core.suberidt;
 
+import com.eridt.core.membership.SuberidtMembership;
 import com.eridt.core.post.Post;
 import jakarta.persistence.*;
 
@@ -23,6 +24,12 @@ public class Suberidt {
 
     @OneToMany(mappedBy = "suberidt", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Post> posts= new ArrayList<>();
+
+    @OneToMany(mappedBy = "suberidt", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<SuberidtMembership> members = new ArrayList<>();
+
+    public List<SuberidtMembership> getMembers() { return members; }
+    public void setMembers(List<SuberidtMembership> members) { this.members = members; }
 
     public Suberidt() {}
 
