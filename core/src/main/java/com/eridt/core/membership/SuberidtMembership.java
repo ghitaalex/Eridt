@@ -18,12 +18,19 @@ public class SuberidtMembership {
     @JoinColumn(name = "suberidt_id", nullable = false)
     private Suberidt suberidt;
 
-    @JoinColumn(name = "user_id", nullable = false)
+    @Column(name = "user_id", nullable = false)
     private Long userId;
 
     @CreationTimestamp
     @Column(name = "joined_at")
     private LocalDateTime joinedAt;
+
+    public SuberidtMembership() {}
+
+    public SuberidtMembership(Suberidt suberidt, Long userId) {
+        this.suberidt = suberidt;
+        this.userId = userId;
+    }
 
     public Long getId() {
         return id;

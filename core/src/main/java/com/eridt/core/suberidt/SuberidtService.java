@@ -1,19 +1,24 @@
 package com.eridt.core.suberidt;
 
+import com.eridt.core.membership.SuberidtMembership;
+import com.eridt.core.membership.SuberidtMembershipRepository;
 import com.eridt.core.suberidt.dtos.SuberidtRequestDTO;
 import com.eridt.core.suberidt.dtos.SuberidtResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class SuberidtService {
     private final SuberidtRepository repo;
+    private final SuberidtMembershipRepository membershipRepo;
 
     @Autowired
-    public SuberidtService(SuberidtRepository repo) {
+    public SuberidtService(SuberidtRepository repo, SuberidtMembershipRepository membershipRepo) {
         this.repo = repo;
+        this.membershipRepo = membershipRepo;
     }
 
     public SuberidtResponseDTO createSuberidt(SuberidtRequestDTO requestDTO, Long ownerId, String username) {
@@ -33,7 +38,8 @@ public class SuberidtService {
                 saved.getName(),
                 saved.getTopic(),
                 saved.getOwnerName(),
-                ownerId
+                ownerId,
+                0L
         );
     }
 
@@ -53,7 +59,24 @@ public class SuberidtService {
                 suberidt.getName(),
                 suberidt.getTopic(),
                 suberidt.getOwnerName(),
-                suberidt.getOwnerId()
+                suberidt.getOwnerId(),
+                        membershipRepo.countBySuberidtId(suberidt.getId())
                 )).toList();
+    }
+
+    public String joinOrLeaveSuberidt(Long suberidtId, Long userId) {
+        Suberidt suberidt = repo.findById(suberidtId).orElseThrow(() -> new RuntimeException("Suberidt not found"));
+
+        Optional<SuberidtMembership> membership =  membershipRepo.findBySuberidtIdAndUserId(suberidtId, userId);
+
+        if (membership.isPresent()) {
+            membershipRepo.delete(membership.get());
+            return "Successfully left " +  suberidt.getName();
+        }
+        else {
+            SuberidtMembership membership1 = new SuberidtMembership(suberidt, userId);
+            membershipRepo.save(membership1);
+            return "Successfully joined " +  suberidt.getName();
+        }
     }
 }

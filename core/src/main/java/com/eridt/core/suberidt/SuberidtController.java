@@ -5,6 +5,7 @@ import com.eridt.core.suberidt.dtos.SuberidtResponseDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.swing.text.html.parser.Entity;
 import java.util.List;
 
 @RestController
@@ -33,5 +34,11 @@ public class SuberidtController {
     @GetMapping("/all")
     public ResponseEntity<List<SuberidtResponseDTO>> getAll(){
         return ResponseEntity.ok(suberidtService.getAllSuberidts());
+    }
+
+    @PostMapping("/{id}/join")
+    public ResponseEntity<String> joinSuberidt(@PathVariable Long id, @RequestHeader("X-Auth-User-Id") Long requesterId) {
+        String respone = suberidtService.joinOrLeaveSuberidt(id, requesterId);
+        return ResponseEntity.ok(respone);
     }
 }
