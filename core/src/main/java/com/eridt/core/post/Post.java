@@ -41,12 +41,6 @@ public class Post {
     private List<Reaction> reactions = new ArrayList<>();
     public Post() {}
 
-    @OneToMany(mappedBy = "suberidt", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<SuberidtMembership> members = new ArrayList<>();
-
-    public List<SuberidtMembership> getMembers() { return members; }
-    public void setMembers(List<SuberidtMembership> members) { this.members = members; }
-
     public Post(String title, String content, Long authorId, String authorName, Suberidt suberidt) {
         this.title = title;
         this.content = content;

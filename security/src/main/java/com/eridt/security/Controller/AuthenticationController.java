@@ -43,7 +43,7 @@ public class AuthenticationController {
         return jwtUtil.generateToken(userDetails.getUsername(), userDb.getId());
     }
 
-    @PostMapping("/signup")
+    @PostMapping("/register")
     public String registerUser(@RequestBody User user) {
         if (userRepository.existsByUsername(user.getUserame())) {
             return "Username is already taken";

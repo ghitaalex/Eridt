@@ -1,0 +1,49 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+  <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-gray-200">
+
+    <h2 class="text-3xl font-bold text-center mb-6 text-gray-900">Welcome Back</h2>
+
+    @if(errorMessage != '') {
+      <div class="bg-red-100 text-red-700 p-3 rounded-lg mb-4 text-center text-sm font-semibold">
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if(successMessage != '') {
+      <div class="bg-green-100 text-green-700 p-3 rounded-lg mb-4 text-center text-sm font-semibold">
+        {{ successMessage }}
+      </div>
+    }
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2">Username</label>
+        <input type="text" [(ngModel)]="userData.username" name="username" required
+               class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all">
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+        <input type="text" [(ngModel)]="userData.email" name="email" required
+               class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all">
+      </div>
+
+      <div class="mb-6">
+        <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+        <input type="password" [(ngModel)]="userData.password" name="password" required
+               class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all">
+      </div>
+
+      <button type="submit"
+              class="w-full bg-[#ff4500] hover:bg-[#e03d00] text-white font-bold py-3 rounded-xl transition-colors shadow-md">
+        Register
+      </button>
+    </form>
+
+    <div class="mt-6 text-center text-gray-600 text-sm">
+      Already have an account?
+      <a routerLink="/login" class="text-blue-600 hover:underline font-semibold">Log in</a>
+    </div>
+
+  </div>
+</div>
