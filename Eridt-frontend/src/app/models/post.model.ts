@@ -4,6 +4,7 @@ export interface Post {
   content: string;
   authorName: string;
   suberidtName: string;
+  suberidtId: number;
   createdAt: string;
   goodCounter: number;
   badCounter: number;

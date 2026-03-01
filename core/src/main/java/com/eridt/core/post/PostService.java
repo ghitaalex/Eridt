@@ -36,6 +36,25 @@ public class PostService {
                 savedPost.getSuberidt().getName(), savedPost.getCreatedAt(), 0 , 0, 0);
     }
 
+    public PostResponseDTO getPost(Long postId) {
+        Post savedPost = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
+        long good = reactionRepository.countByPostIdAndReactionType(savedPost.getId(), ReactionType.GOOD);
+        long bad = reactionRepository.countByPostIdAndReactionType(savedPost.getId(), ReactionType.BAD);
+        long what = reactionRepository.countByPostIdAndReactionType(savedPost.getId(), ReactionType.WHAT);
+
+        return new PostResponseDTO(
+                savedPost.getId(),
+                savedPost.getTitle(),
+                savedPost.getContent(),
+                savedPost.getAuthorName(),
+                savedPost.getSuberidt().getName(),
+                savedPost.getCreatedAt(),
+                good,
+                bad,
+                what
+        );
+    }
+
     public void deletePost(Long postId, Long requesterId) {
         Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
         if (!post.getAuthorId().equals(requesterId) && !requesterId.equals(post.getSuberidt().getOwnerId())) {

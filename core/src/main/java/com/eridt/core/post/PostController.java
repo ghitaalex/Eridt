@@ -30,6 +30,12 @@ public class PostController {
         return ResponseEntity.ok("Post deleted successfully");
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<PostResponseDTO> getPost(@PathVariable Long id) {
+        PostResponseDTO reponse = postService.getPost(id);
+        return ResponseEntity.ok(reponse);
+    }
+
     @GetMapping("/all")
     public ResponseEntity<List<PostResponseDTO>> getAllPosts(@PathVariable Long suberidtId) {
         return ResponseEntity.ok(postService.getAllPosts(suberidtId));

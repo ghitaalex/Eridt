@@ -23,4 +23,16 @@ export class PostService {
   createPost(suberidtId: number, postData: {title: string, content: string}): Observable<any> {
     return this.http.post<Post>(`${this.apiUrl}/suberidts/${suberidtId}/posts`, postData,{headers: this.getHeaders()});
   }
+
+  getPostsByCommunity(suberidtId: number): Observable<Post[]> {
+    return this.http.get<Post[]>(`${this.apiUrl}/suberidts/${suberidtId}/posts/all`,{
+      headers: this.getHeaders(),
+    });
+  }
+
+  getPostById(suberidtId: number, postId: number): Observable<Post> {
+    return this.http.get<Post>(`${this.apiUrl}/suberidts/${suberidtId}/posts/${postId}`, {
+      headers: this.getHeaders(),
+    });
+  }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { Suberidt } from '../../services/suberidt';
@@ -17,11 +17,15 @@ export class Layout implements OnInit {
     public Auth: Auth,
     private router: Router,
     private suberidtService: Suberidt,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
     this.suberidtService.getAllSuberidts().subscribe({
-      next: (data) => (this.communities = data),
+      next: (data) => {
+        this.communities = data;
+        this.cdr.detectChanges();
+      }
     });
   }
 

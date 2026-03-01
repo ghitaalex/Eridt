@@ -2,18 +2,83 @@
 
   <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6 flex justify-between items-center">
     <div>
-      <h1 class="text-3xl font-bold text-gray-900">Community e/{{ communityName }}</h1>
-      <p class="text-gray-500 mt-1">Welcome to the community!</p>
+      <h1 class="text-3xl font-bold text-gray-900">e/{{ communityName }}</h1>
+      <p class="text-gray-500 mt-1">{{ communityTopic }}</p>
     </div>
 
-    <a [routerLink]="['/e', communityId, 'submit']"
-       class="bg-[#ff4500] hover:bg-[#e03d00] text-white font-bold py-2 px-6 rounded-full transition-colors shadow-md">
-      Create Post
-    </a>
+    <div class="flex space-x-3">
+      <button class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full transition-colors shadow-sm">
+        Join
+      </button>
+      <a [routerLink]="['/e', communityId, 'submit']"
+         class="bg-[#ff4500] hover:bg-[#e03d00] text-white font-bold py-2 px-6 rounded-full transition-colors shadow-sm">
+        Create Post
+      </a>
+    </div>
   </div>
 
-  <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 text-center text-gray-500">
-    <p>Community feed coming soon...</p>
+  <div class="w-full max-w-2xl mx-auto space-y-4">
+
+    @if(isLoading) {
+      <div class="text-center py-10 text-gray-500 font-semibold">Loading posts...</div>
+    }
+
+    @if(!isLoading && posts.length === 0) {
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 text-center text-gray-500">
+        <h3 class="text-xl font-bold mb-2 text-gray-800">No posts yet!</h3>
+        <p>Be the first to create a post in e/{{ communityName }}.</p>
+      </div>
+    }
+
+    @for (post of posts; track post.id) {
+      <div class="bg-white rounded-md shadow flex border border-gray-200 hover:border-gray-400 transition-colors cursor-pointer">
+
+        <div class="bg-gray-50 p-2 rounded-l-md flex flex-col items-center border-r border-gray-100 w-14 flex-shrink-0">
+
+          <button class="text-gray-400 hover:text-green-500 hover:bg-gray-200 p-1 rounded transition-colors" title="Good">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+          </button>
+
+          <span class="text-xs font-bold my-1 text-gray-800">{{ post.goodCounter - post.badCounter }}</span>
+
+          <button class="text-gray-400 hover:text-red-500 hover:bg-gray-200 p-1 rounded transition-colors" title="Bad">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+
+          <div class="w-8 h-px bg-gray-200 my-2"></div>
+
+          <button class="flex flex-col items-center text-gray-400 hover:bg-gray-200 p-1 rounded transition-colors" title="What?">
+            <span class="text-lg leading-none">❓</span>
+            <span class="text-[10px] font-bold mt-1 text-gray-600">{{ post.whatCounter }}</span>
+          </button>
+
+        </div>
+
+        <div class="p-3 pt-2 flex-1">
+
+          <div class="flex items-center text-xs text-gray-500 mb-2 space-x-1">
+            <span class="font-bold text-gray-900 hover:underline">e/{{ post.suberidtName }}</span>
+            <span>•</span>
+            <span>Posted by u/{{ post.authorName }}</span>
+            <span>•</span>
+            <span>{{ post.createdAt | date:'short' }}</span>
+          </div>
+
+          <h2 class="text-lg font-semibold text-gray-900 mb-1">{{ post.title }}</h2>
+          <p class="text-sm text-gray-700 mb-4 line-clamp-4">{{ post.content }}</p>
+
+          <div class="flex items-center space-x-1 text-xs font-bold text-gray-500">
+
+            <button [routerLink]="['/e', communityId, 'comments', post.id]" class="flex items-center space-x-1 hover:bg-gray-100 px-2 py-1.5 rounded transition-colors cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+              <span>Comments</span>
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+    }
   </div>
 
 </div>
