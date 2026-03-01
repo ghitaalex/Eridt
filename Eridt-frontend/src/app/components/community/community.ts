@@ -5,6 +5,7 @@ import { Suberidt } from '../../services/suberidt';
 import { Post } from '../../models/post.model';
 import { PostService } from '../../services/post';
 import { DatePipe } from '@angular/common';
+import { Reaction } from '../../services/reaction';
 
 @Component({
   selector: 'app-community',
@@ -14,20 +15,25 @@ import { DatePipe } from '@angular/common';
 })
 export class Community implements OnInit {
   communityId: number | null = null;
-  communityName= '';
+  communityName = '';
   communityTopic = '';
   posts: Post[] = [];
   isLoading = true;
-  constructor(private route : ActivatedRoute,
-              private suberidtService : Suberidt,
-              private cdr: ChangeDetectorRef,
-              private PostService: PostService) { }
+  isJoined = false;
+  isToggling = false;
+
+  constructor(
+    private route: ActivatedRoute,
+    private suberidtService: Suberidt,
+    private cdr: ChangeDetectorRef,
+    private PostService: PostService,
+    private reactionService : Reaction
+  ) {}
 
   ngOnInit() {
     const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam) this.communityId = +idParam;
     this.loadCommunityData();
-
   }
 
   loadCommunityData() {
@@ -44,6 +50,8 @@ export class Community implements OnInit {
         if (current) {
           this.communityName = current.name;
           this.communityTopic = current.topic;
+
+          this.cdr.detectChanges();
         } else {
           console.error('Could not find a community with ID:', this.communityId);
         }
@@ -58,10 +66,45 @@ export class Community implements OnInit {
         this.cdr.detectChanges();
       },
       error: (err) => {
-        console.error("Failed to fetch posts", err);
+        console.error('Failed to fetch posts', err);
         this.isLoading = false;
         this.cdr.detectChanges();
-      }
+      },
+    });
+
+    this.suberidtService.checkMembership(this.communityId).subscribe({
+      next: (data) => {
+        this.isJoined = data;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  toggleJoin() {
+    if (this.communityId === null || this.isToggling) return;
+
+    this.isToggling = true;
+
+    this.suberidtService.toggleJoin(this.communityId).subscribe({
+      next: (data) => {
+        this.isJoined = !this.isJoined;
+        this.isToggling = false;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Failed to toggle join', err);
+        this.isToggling = false;
+      },
+    });
+  }
+
+  reactToPost(post: Post, reaction: string, event: Event) {
+    event.stopPropagation();
+    if (this.communityId === null) return;
+
+    this.reactionService.reactToPost(this.communityId, post.id, reaction).subscribe({
+      next: () => this.loadCommunityData(),
+      error: (err) => console.error('Failed to react', err),
     });
   }
 }

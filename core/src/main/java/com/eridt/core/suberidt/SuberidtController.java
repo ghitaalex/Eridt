@@ -38,7 +38,19 @@ public class SuberidtController {
 
     @PostMapping("/{id}/join")
     public ResponseEntity<String> joinSuberidt(@PathVariable Long id, @RequestHeader("X-Auth-User-Id") Long requesterId) {
-        String respone = suberidtService.joinOrLeaveSuberidt(id, requesterId);
-        return ResponseEntity.ok(respone);
+        String response = suberidtService.joinOrLeaveSuberidt(id, requesterId);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/{id}/status")
+    public ResponseEntity<Boolean> checkStatus(
+            @PathVariable Long id,
+            @RequestHeader(value = "X-Auth-User-Id", required = false) Long requesterId) {
+
+        if (requesterId == null) {
+            return ResponseEntity.ok(false);
+        }
+
+        return ResponseEntity.ok(suberidtService.checkStatusMembership(id, requesterId));
     }
 }

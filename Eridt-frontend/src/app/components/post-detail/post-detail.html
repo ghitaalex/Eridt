@@ -8,15 +8,19 @@
     <div class="bg-white rounded-t-xl shadow-sm border border-gray-200 flex mb-0">
 
       <div class="bg-gray-50 p-2 rounded-tl-xl flex flex-col items-center border-r border-gray-100 w-14 flex-shrink-0">
-        <button class="text-gray-400 hover:text-green-500 hover:bg-gray-200 p-1 rounded transition-colors" title="Good">
+        <button (click)="reactToPost('GOOD')" class="text-gray-400 hover:text-green-500 hover:bg-gray-200 p-1 rounded transition-colors" title="Good">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
         </button>
+
         <span class="text-xs font-bold my-1 text-gray-800">{{ post.goodCounter - post.badCounter }}</span>
-        <button class="text-gray-400 hover:text-red-500 hover:bg-gray-200 p-1 rounded transition-colors" title="Bad">
+
+        <button (click)="reactToPost('BAD')" class="text-gray-400 hover:text-red-500 hover:bg-gray-200 p-1 rounded transition-colors" title="Bad">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
         </button>
+
         <div class="w-8 h-px bg-gray-200 my-2"></div>
-        <button class="flex flex-col items-center text-gray-400 hover:bg-gray-200 p-1 rounded transition-colors" title="What?">
+
+        <button (click)="reactToPost('WHAT')" class="flex flex-col items-center text-gray-400 hover:bg-gray-200 p-1 rounded transition-colors" title="What?">
           <span class="text-lg leading-none">❓</span>
           <span class="text-[10px] font-bold mt-1 text-gray-600">{{ post.whatCounter }}</span>
         </button>
@@ -38,6 +42,7 @@
 
     <div class="bg-white px-8 py-6 border-l border-r border-b border-gray-200 shadow-sm mb-6 rounded-b-xl">
       @if(parentCommentId === null) {
+        <p class="text-sm mb-2 text-gray-600">Comment as <span class="font-semibold text-gray-900">you</span></p>
         <div class="border border-gray-300 rounded-md overflow-hidden focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500 transition-colors">
           <textarea [(ngModel)]="newCommentContent" rows="4" placeholder="What are your thoughts?"
                     class="w-full p-3 outline-none resize-y min-h-[100px]"></textarea>
@@ -90,14 +95,20 @@
               <p class="text-sm text-gray-800 whitespace-pre-wrap mb-2">{{ comment.content }}</p>
 
               <div class="flex items-center space-x-4 text-xs font-bold text-gray-500">
-                <button class="hover:bg-gray-100 p-1 rounded flex items-center space-x-1 transition-colors">
+                <button (click)="reactToComment(comment.id, 'GOOD')" class="hover:bg-gray-100 hover:text-green-500 p-1 rounded flex items-center space-x-1 transition-colors">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
                   <span>{{ comment.goodCounter - comment.badCounter }}</span>
                 </button>
-                <button class="hover:bg-gray-100 p-1 rounded transition-colors flex items-center space-x-1">
+
+                <button (click)="reactToComment(comment.id, 'BAD')" class="hover:bg-gray-100 hover:text-red-500 p-1 rounded flex items-center space-x-1 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+
+                <button (click)="reactToComment(comment.id, 'WHAT')" class="hover:bg-gray-100 hover:text-blue-500 p-1 rounded transition-colors flex items-center space-x-1">
                   <span class="text-sm leading-none">❓</span>
                   <span>{{ comment.whatCounter }}</span>
                 </button>
+
                 <button (click)="setReplyTo(comment.id)" class="hover:bg-gray-100 px-2 py-1 rounded transition-colors flex items-center space-x-1">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
                   <span>Reply</span>

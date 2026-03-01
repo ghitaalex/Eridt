@@ -79,4 +79,8 @@ public class SuberidtService {
             return "Successfully joined " +  suberidt.getName();
         }
     }
+
+    public Boolean checkStatusMembership(Long suberidtId, Long userId) {
+        return membershipRepo.findBySuberidtIdAndUserId(suberidtId, userId).isPresent();
+    }
 }

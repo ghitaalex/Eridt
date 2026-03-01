@@ -39,4 +39,15 @@ export class Suberidt {
     }
     return this.communities$;
   }
+
+  checkMembership(suberidtId: number): Observable<boolean> {
+    return this.http.get<boolean>(`${this.apiUrl}/${suberidtId}/status`, { headers: this.getHeaders()});
+  }
+
+  toggleJoin(suberidtId: number): Observable<string> {
+    return this.http.post<string>(`${this.apiUrl}/${suberidtId}/join`, {}, {
+      headers: this.getHeaders(),
+      responseType: 'text' as 'json',
+    });
+  }
 }

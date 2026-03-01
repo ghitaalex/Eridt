@@ -7,6 +7,7 @@ import { Comment, CommentService } from '../../services/comment';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Reaction } from '../../services/reaction';
 
 @Component({
   selector: 'app-post-detail',
@@ -33,6 +34,7 @@ export class PostDetail {
     private cdr: ChangeDetectorRef,
     private commentService: CommentService,
     private route: ActivatedRoute,
+    private reactionService: Reaction
   ) {}
 
   ngOnInit() {
@@ -84,6 +86,21 @@ export class PostDetail {
           console.error('Failed to add comment', err);
           this.isPosting = false;
         },
+      });
+  }
+
+  reactToPost(reaction: string) {
+    if (!this.post) return;
+    this.reactionService.reactToPost(this.suberidtId, this.postId, reaction).subscribe({
+      next: () => this.loadData(), // Refetch the post to get the new counters
+    });
+  }
+
+  reactToComment(commentId: number, reaction: string) {
+    this.reactionService
+      .reactToComment(this.suberidtId, this.postId, commentId, reaction)
+      .subscribe({
+        next: () => this.loadData(), // Refetch the comments to get the new counters
       });
   }
 

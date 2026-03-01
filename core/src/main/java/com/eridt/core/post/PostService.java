@@ -33,7 +33,7 @@ public class PostService {
 
         Post savedPost = postRepository.save(post);
         return new PostResponseDTO(savedPost.getId(), savedPost.getTitle(), savedPost.getContent(), savedPost.getAuthorName(),
-                savedPost.getSuberidt().getName(), savedPost.getCreatedAt(), 0 , 0, 0);
+                savedPost.getSuberidt().getName(), savedPost.getSuberidt().getId(), savedPost.getCreatedAt(), 0 , 0, 0);
     }
 
     public PostResponseDTO getPost(Long postId) {
@@ -48,6 +48,7 @@ public class PostService {
                 savedPost.getContent(),
                 savedPost.getAuthorName(),
                 savedPost.getSuberidt().getName(),
+                savedPost.getSuberidt().getId(),
                 savedPost.getCreatedAt(),
                 good,
                 bad,
@@ -78,6 +79,7 @@ public class PostService {
                     post.getContent(),
                     post.getAuthorName(),
                     post.getSuberidt().getName(),
+                    post.getSuberidt().getId(),
                     post.getCreatedAt(),
                     good,
                     bad,
@@ -122,6 +124,7 @@ public class PostService {
                     post.getContent(),
                     post.getAuthorName(),
                     post.getSuberidt().getName(),
+                    post.getSuberidt().getId(),
                     post.getCreatedAt(),
                     good,
                     bad,
