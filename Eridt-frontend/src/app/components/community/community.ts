@@ -31,9 +31,18 @@ export class Community implements OnInit {
   ) {}
 
   ngOnInit() {
-    const idParam = this.route.snapshot.paramMap.get('id');
-    if (idParam) this.communityId = +idParam;
-    this.loadCommunityData();
+    this.route.paramMap.subscribe(params => {
+      const idParam = params.get('id');
+
+      if (idParam) {
+        this.communityId = +idParam;
+
+        this.isLoading = true;
+        this.posts = [];
+
+        this.loadCommunityData();
+      }
+    })
   }
 
   loadCommunityData() {

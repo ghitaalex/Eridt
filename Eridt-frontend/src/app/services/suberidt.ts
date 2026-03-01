@@ -41,7 +41,7 @@ export class Suberidt {
   }
 
   checkMembership(suberidtId: number): Observable<boolean> {
-    return this.http.get<boolean>(`${this.apiUrl}/${suberidtId}/status`, { headers: this.getHeaders()});
+    return this.http.post<boolean>(`${this.apiUrl}/${suberidtId}/status`, {} ,{ headers: this.getHeaders()});
   }
 
   toggleJoin(suberidtId: number): Observable<string> {

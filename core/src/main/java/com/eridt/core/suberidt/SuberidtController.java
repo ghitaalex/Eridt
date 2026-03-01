@@ -42,14 +42,10 @@ public class SuberidtController {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/{id}/status")
+    @PostMapping("/{id}/status")
     public ResponseEntity<Boolean> checkStatus(
             @PathVariable Long id,
-            @RequestHeader(value = "X-Auth-User-Id", required = false) Long requesterId) {
-
-        if (requesterId == null) {
-            return ResponseEntity.ok(false);
-        }
+            @RequestHeader(value = "X-Auth-User-Id") Long requesterId) {
 
         return ResponseEntity.ok(suberidtService.checkStatusMembership(id, requesterId));
     }

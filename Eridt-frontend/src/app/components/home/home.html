@@ -16,7 +16,8 @@
   @for (post of posts; track post.id) {
     <div class="bg-white rounded-md shadow flex border border-gray-200 hover:border-gray-400 transition-colors cursor-pointer">
 
-      <div class="bg-gray-50 p-2 rounded-l-md flex flex-col items-center border-r border-gray-100 w-12 flex-shrink-0">
+      <div class="bg-gray-50 p-2 rounded-l-md flex flex-col items-center border-r border-gray-100 w-14 flex-shrink-0">
+
         <button (click)="reactToPost(post, 'GOOD', $event)" class="text-gray-400 hover:text-green-500 hover:bg-gray-200 p-1 rounded transition-colors" title="Good">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
         </button>
@@ -25,6 +26,13 @@
 
         <button (click)="reactToPost(post, 'BAD', $event)" class="text-gray-400 hover:text-red-500 hover:bg-gray-200 p-1 rounded transition-colors" title="Bad">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+
+        <div class="w-8 h-px bg-gray-200 my-2"></div>
+
+        <button (click)="reactToPost(post, 'WHAT', $event)" class="flex flex-col items-center text-gray-400 hover:bg-gray-200 p-1 rounded transition-colors" title="What?">
+          <span class="text-lg leading-none">❓</span>
+          <span class="text-[10px] font-bold mt-1 text-gray-600">{{ post.whatCounter }}</span>
         </button>
       </div>
 
@@ -42,14 +50,9 @@
         <p class="text-sm text-gray-700 mb-4 line-clamp-4">{{ post.content }}</p>
 
         <div class="flex items-center space-x-1 text-xs font-bold text-gray-500">
-
           <button [routerLink]="['/e', post.suberidtId, 'comments', post.id]" class="flex items-center space-x-1 hover:bg-gray-100 px-2 py-1.5 rounded transition-colors cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
             <span>Comments</span>
-          </button>
-
-          <button (click)="reactToPost(post, 'WHAT', $event)" class="flex items-center space-x-1 hover:bg-gray-100 px-2 py-1.5 rounded transition-colors">
-            <span>❓ {{ post.whatCounter }} What's</span>
           </button>
         </div>
 
