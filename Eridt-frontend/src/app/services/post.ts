@@ -11,11 +11,16 @@ export class PostService {
   private apiUrl = "http://localhost:8080";
   constructor(private http: HttpClient) {}
 
+  private getHeaders(): HttpHeaders {
+    const token = localStorage.getItem('auth_token');
+    return new HttpHeaders().set('Authorization', `Bearer ${token}`);
+  }
+
   getFeed(): Observable<Post[]> {
-    const token = localStorage.getItem("auth_token");
+    return this.http.get<Post[]>(`${this.apiUrl}/feed`, {headers: this.getHeaders()})
+  }
 
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
-
-    return this.http.get<Post[]>(`${this.apiUrl}/feed`, {headers})
+  createPost(suberidtId: number, postData: {title: string, content: string}): Observable<any> {
+    return this.http.post<Post>(`${this.apiUrl}/suberidts/${suberidtId}/posts`, postData,{headers: this.getHeaders()});
   }
 }

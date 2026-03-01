@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 })
 export class CreateSuberidt {
   constructor(private suberidtService: Suberidt, private router: Router) { }
-  suberidtData= {name: '', description: ''};
+  suberidtData= {name: '', topic: ''};
   errorMessage = '';
   isLoading = false;
 

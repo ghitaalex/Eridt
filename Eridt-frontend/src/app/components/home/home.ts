@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import {PostService } from '../../services/post';
 import { Post } from '../../models/post.model';
+import { Suberidt } from '../../services/suberidt';
 
 @Component({
   selector: 'app-home',
@@ -12,7 +13,7 @@ import { Post } from '../../models/post.model';
 export class Home implements OnInit {
   posts: Post[] = [];
   isLoading = true;
-  constructor(private postService : PostService){}
+  constructor(private postService : PostService, private suberidt : Suberidt){}
   ngOnInit() {
     this.postService.getFeed().subscribe({
       next: data => {
