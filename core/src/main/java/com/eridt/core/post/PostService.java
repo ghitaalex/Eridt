@@ -32,7 +32,7 @@ public class PostService {
         post.setContent(postRequestDTO.content());
 
         Post savedPost = postRepository.save(post);
-        return new PostResponseDTO(savedPost.getId(), savedPost.getTitle(), savedPost.getContent(), savedPost.getAuthorName(),
+        return new PostResponseDTO(savedPost.getId(), savedPost.getTitle(), savedPost.getContent(), savedPost.getAuthorName(), savedPost.getAuthorId(),
                 savedPost.getSuberidt().getName(), savedPost.getSuberidt().getId(), savedPost.getCreatedAt(), 0 , 0, 0);
     }
 
@@ -47,6 +47,7 @@ public class PostService {
                 savedPost.getTitle(),
                 savedPost.getContent(),
                 savedPost.getAuthorName(),
+                savedPost.getAuthorId(),
                 savedPost.getSuberidt().getName(),
                 savedPost.getSuberidt().getId(),
                 savedPost.getCreatedAt(),
@@ -78,6 +79,7 @@ public class PostService {
                     post.getTitle(),
                     post.getContent(),
                     post.getAuthorName(),
+                    post.getAuthorId(),
                     post.getSuberidt().getName(),
                     post.getSuberidt().getId(),
                     post.getCreatedAt(),
@@ -123,6 +125,7 @@ public class PostService {
                     post.getTitle(),
                     post.getContent(),
                     post.getAuthorName(),
+                    post.getAuthorId(),
                     post.getSuberidt().getName(),
                     post.getSuberidt().getId(),
                     post.getCreatedAt(),

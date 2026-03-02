@@ -10,12 +10,12 @@ export class Auth {
 
   constructor(private http: HttpClient) {}
 
-  register(userData: any): Observable<any>{
-    return this.http.post(`${this.apiUrl}/register`, userData, {responseType: 'text'});
+  register(userData: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/register`, userData, { responseType: 'text' });
   }
 
-  login(credentials: any): Observable<any>{
-    return this.http.post(`${this.apiUrl}/login`, credentials, {responseType: 'text'});
+  login(credentials: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/login`, credentials, { responseType: 'text' });
   }
 
   saveToken(token: string): void {
@@ -32,5 +32,33 @@ export class Auth {
 
   logout(): void {
     localStorage.removeItem('auth_token');
+  }
+
+  getCurrentId(): number | null {
+    const token = this.getToken();
+    if (!token) return null;
+
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+
+      return payload.userId || null;
+    } catch (e) {
+      console.error('Failed to decode token', e);
+      return null;
+    }
+  }
+
+  getCurrentUsername(): string | null {
+    const token = this.getToken();
+    if (!token) return null;
+
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+
+      return payload.sub || payload.username || null;
+    } catch (e) {
+      console.error('Failed to decode token', e);
+      return null;
+    }
   }
 }

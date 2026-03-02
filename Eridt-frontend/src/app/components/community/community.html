@@ -6,6 +6,16 @@
       <p class="text-gray-500 mt-1">{{ communityTopic }}</p>
     </div>
 
+    <div class="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-3">
+
+      @if(currentUserId === communityOwnerId) {
+        <button (click)="deleteCommunity()" class="text-red-500 hover:text-white border border-red-500 hover:bg-red-600 font-bold py-2 px-4 rounded-full transition-colors shadow-sm text-sm">
+          Delete Community
+        </button>
+      }
+
+    </div>
+
     <div class="flex space-x-3">
       <button (click)="toggleJoin()" [disabled]="isToggling"
               class="text-white font-bold py-2 px-6 rounded-full transition-colors shadow-sm disabled:opacity-50"

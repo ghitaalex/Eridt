@@ -25,7 +25,7 @@ export class Layout implements OnInit {
       next: (data) => {
         this.communities = data;
         this.cdr.detectChanges();
-      }
+      },
     });
   }
 
@@ -36,5 +36,9 @@ export class Layout implements OnInit {
   logout() {
     this.Auth.logout();
     this.router.navigate(['/login']);
+  }
+
+  get currentUsername(): string | null {
+    return this.Auth.getCurrentUsername();
   }
 }

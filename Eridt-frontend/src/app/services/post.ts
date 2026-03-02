@@ -35,4 +35,10 @@ export class PostService {
       headers: this.getHeaders(),
     });
   }
+
+  deletePost(suberidtId: number, postId: number): Observable<string> {
+    return this.http.delete<string>(`${this.apiUrl}/suberidts/${suberidtId}/posts/${postId}`, {
+      headers: this.getHeaders(), responseType: 'text' as 'json'
+    });
+  }
 }

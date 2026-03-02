@@ -13,9 +13,9 @@ export class Suberidt {
 
   public communities$ = this.communitiesSubject.asObservable();
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
-  private getHeaders() : HttpHeaders {
+  private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('auth_token');
     return new HttpHeaders().set('Authorization', `Bearer ${token}`);
   }
@@ -23,14 +23,14 @@ export class Suberidt {
   refreshCommunities() {
     this.http.get<any[]>(`${this.apiUrl}/all`, { headers: this.getHeaders() }).subscribe({
       next: (data) => this.communitiesSubject.next(data),
-      error: (error) => console.error("Failed to refresh communities from server", error),
+      error: (error) => console.error('Failed to refresh communities from server', error),
     });
   }
 
-  createSuberidt(data: {name:string, topic:string}): Observable<any> {
-    return this.http.post<Post>(this.apiUrl, data, {headers: this.getHeaders()}).pipe(
-      tap(() => this.refreshCommunities()),
-    );
+  createSuberidt(data: { name: string; topic: string }): Observable<any> {
+    return this.http
+      .post<Post>(this.apiUrl, data, { headers: this.getHeaders() })
+      .pipe(tap(() => this.refreshCommunities()));
   }
 
   getAllSuberidts(): Observable<any[]> {
@@ -41,11 +41,26 @@ export class Suberidt {
   }
 
   checkMembership(suberidtId: number): Observable<boolean> {
-    return this.http.post<boolean>(`${this.apiUrl}/${suberidtId}/status`, {} ,{ headers: this.getHeaders()});
+    return this.http.post<boolean>(
+      `${this.apiUrl}/${suberidtId}/status`,
+      {},
+      { headers: this.getHeaders() },
+    );
   }
 
   toggleJoin(suberidtId: number): Observable<string> {
-    return this.http.post<string>(`${this.apiUrl}/${suberidtId}/join`, {}, {
+    return this.http.post<string>(
+      `${this.apiUrl}/${suberidtId}/join`,
+      {},
+      {
+        headers: this.getHeaders(),
+        responseType: 'text' as 'json',
+      },
+    );
+  }
+
+  deleteSuberidt(id: number): Observable<string> {
+    return this.http.delete<string>(`${this.apiUrl}/${id}`, {
       headers: this.getHeaders(),
       responseType: 'text' as 'json',
     });

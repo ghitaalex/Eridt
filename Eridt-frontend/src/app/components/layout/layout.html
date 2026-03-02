@@ -28,9 +28,15 @@
             <span class="hidden sm:block">Communities</span>
           </button>
 
-          <button (click)="logout()" class="text-sm font-semibold text-gray-600 hover:text-gray-900 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors">
-            Logout
-          </button>
+          @if(Auth.isLoggedIn()) {
+            <button (click)="logout()" class="text-sm font-bold text-gray-600 hover:text-red-600 px-3 py-2 rounded-lg hover:bg-red-50 transition-colors">
+              {{ currentUsername }} - Logout
+            </button>
+          } @else {
+            <a routerLink="/login" class="text-sm font-bold text-white bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-full transition-colors shadow-sm">
+              Login
+            </a>
+          }
         </div>
 
       </div>

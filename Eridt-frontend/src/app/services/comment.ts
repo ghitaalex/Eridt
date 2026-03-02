@@ -7,6 +7,7 @@ export interface Comment {
   parentCommentId: number | null;
   content: string;
   authorName: string;
+  authorId: number;
   createdAt: string;
   goodCounter: number;
   badCounter: number;
@@ -27,12 +28,30 @@ export class CommentService {
   }
 
   getCommentsForPost(suberidtId: number, postId: number): Observable<Comment[]> {
-    return this.http.get<Comment[]>(`${this.apiUrl}/${suberidtId}/posts/${postId}/comments/all`, {headers: this.getHeaders()});
+    return this.http.get<Comment[]>(`${this.apiUrl}/${suberidtId}/posts/${postId}/comments/all`, {
+      headers: this.getHeaders(),
+    });
   }
 
-  addComment(suberidtId: number, postId: number, parentCommentId: number | null = null, content: string): Observable<Comment> {
-    return this.http.post<Comment>(`${this.apiUrl}/${suberidtId}/posts/${postId}/comments`,{content: content, parentCommentId : parentCommentId} ,{
+  addComment(
+    suberidtId: number,
+    postId: number,
+    parentCommentId: number | null = null,
+    content: string,
+  ): Observable<Comment> {
+    return this.http.post<Comment>(
+      `${this.apiUrl}/${suberidtId}/posts/${postId}/comments`,
+      { content: content, parentCommentId: parentCommentId },
+      {
+        headers: this.getHeaders(),
+      },
+    );
+  }
+
+  deleteComment(suberidtId: number, postId: number, commentId: number): Observable<string> {
+    return this.http.delete<string>(`${this.apiUrl}/${suberidtId}/posts/${postId}/comments/${commentId}`, {
       headers: this.getHeaders(),
+      responseType: 'text' as 'json',
     });
   }
 }

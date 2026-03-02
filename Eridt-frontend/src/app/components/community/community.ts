@@ -1,11 +1,12 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Suberidt } from '../../services/suberidt';
 import { Post } from '../../models/post.model';
 import { PostService } from '../../services/post';
 import { DatePipe } from '@angular/common';
 import { Reaction } from '../../services/reaction';
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-community',
@@ -21,17 +22,23 @@ export class Community implements OnInit {
   isLoading = true;
   isJoined = false;
   isToggling = false;
+  currentUserId: number | null = null;
+  communityOwnerId: number | null = null;
 
   constructor(
     private route: ActivatedRoute,
     private suberidtService: Suberidt,
     private cdr: ChangeDetectorRef,
     private PostService: PostService,
-    private reactionService : Reaction
+    private reactionService: Reaction,
+    private auth: Auth,
+    private router: Router,
   ) {}
 
   ngOnInit() {
-    this.route.paramMap.subscribe(params => {
+    this.currentUserId = this.auth.getCurrentId();
+
+    this.route.paramMap.subscribe((params) => {
       const idParam = params.get('id');
 
       if (idParam) {
@@ -42,7 +49,7 @@ export class Community implements OnInit {
 
         this.loadCommunityData();
       }
-    })
+    });
   }
 
   loadCommunityData() {
@@ -59,7 +66,7 @@ export class Community implements OnInit {
         if (current) {
           this.communityName = current.name;
           this.communityTopic = current.topic;
-
+          this.communityOwnerId = current.ownerId;
           this.cdr.detectChanges();
         } else {
           console.error('Could not find a community with ID:', this.communityId);
@@ -115,5 +122,22 @@ export class Community implements OnInit {
       next: () => this.loadCommunityData(),
       error: (err) => console.error('Failed to react', err),
     });
+  }
+
+  deleteCommunity() {
+    if (this.communityId === null) return;
+
+    if (confirm(`Are you absolutely sure you want to delete e/${this.communityName}? This will delete ALL posts and comments inside it permanently!`)) {
+      this.suberidtService.deleteSuberidt(this.communityId).subscribe({
+        next: () => {
+          alert('Community deleted successfully.');
+          this.router.navigate(['/']);
+        },
+        error: (err) => {
+          console.error('Failed to delete community', err);
+          alert('Failed to delete community. You might not have permission.');
+        }
+      });
+    }
   }
 }

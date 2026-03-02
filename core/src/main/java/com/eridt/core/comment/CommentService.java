@@ -43,6 +43,7 @@ public class CommentService {
                 parentId,
                 savedComment.getContent(),
                 savedComment.getAuthorName(),
+                savedComment.getAuthorId(),
                 savedComment.getCreatedAt(), 0L, 0L, 0L);
     }
 
@@ -61,6 +62,7 @@ public class CommentService {
                             parentId,
                             comment.getContent(),
                             comment.getAuthorName(),
+                            comment.getAuthorId(),
                             comment.getCreatedAt(), good, bad, what
                     );
                 }).toList();
