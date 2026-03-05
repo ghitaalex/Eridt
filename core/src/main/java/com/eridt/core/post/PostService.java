@@ -30,10 +30,12 @@ public class PostService {
         post.setSuberidt(suberidt);
         post.setTitle(postRequestDTO.title());
         post.setContent(postRequestDTO.content());
+        post.setImageUrl(postRequestDTO.imageUrl());
 
         Post savedPost = postRepository.save(post);
         return new PostResponseDTO(savedPost.getId(), savedPost.getTitle(), savedPost.getContent(), savedPost.getAuthorName(), savedPost.getAuthorId(),
-                savedPost.getSuberidt().getName(), savedPost.getSuberidt().getId(), savedPost.getCreatedAt(), 0 , 0, 0);
+                savedPost.getSuberidt().getName(), savedPost.getSuberidt().getId(), savedPost.getCreatedAt(), 0 , 0, 0,
+                savedPost.getImageUrl());
     }
 
     public PostResponseDTO getPost(Long postId) {
@@ -53,7 +55,8 @@ public class PostService {
                 savedPost.getCreatedAt(),
                 good,
                 bad,
-                what
+                what,
+                savedPost.getImageUrl()
         );
     }
 
@@ -85,7 +88,8 @@ public class PostService {
                     post.getCreatedAt(),
                     good,
                     bad,
-                    what
+                    what,
+                    post.getImageUrl()
             );
         }).toList();
     }
@@ -131,7 +135,8 @@ public class PostService {
                     post.getCreatedAt(),
                     good,
                     bad,
-                    what
+                    what,
+                    post.getImageUrl()
             );
         }).toList();
     }

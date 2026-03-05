@@ -30,6 +30,8 @@ public class Post {
     @CreationTimestamp @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    private String imageUrl;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "suberidt_id")
     private Suberidt suberidt;
@@ -41,12 +43,13 @@ public class Post {
     private List<Reaction> reactions = new ArrayList<>();
     public Post() {}
 
-    public Post(String title, String content, Long authorId, String authorName, Suberidt suberidt) {
+    public Post(String title, String content, Long authorId, String authorName, Suberidt suberidt, String imageUrl) {
         this.title = title;
         this.content = content;
         this.authorId = authorId;
         this.authorName = authorName;
         this.suberidt = suberidt;
+        this.imageUrl = imageUrl;
     }
 
     public Long getId() {
@@ -119,5 +122,13 @@ public class Post {
 
     public void setReactions(List<Reaction> reactions) {
         this.reactions = reactions;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }

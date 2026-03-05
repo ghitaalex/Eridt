@@ -4,6 +4,7 @@ export interface Post {
   content: string;
   authorName: string;
   authorId: number;
+  imageUrl?: string;
   suberidtName: string;
   suberidtId: number;
   createdAt: string;

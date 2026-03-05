@@ -16,6 +16,16 @@ export class PostService {
     return new HttpHeaders().set('Authorization', `Bearer ${token}`);
   }
 
+  uploadMedia(file: File): Observable<string>{
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post(`${this.apiUrl}/media/upload`, formData, {
+      headers: this.getHeaders(),
+      responseType: "text"
+    });
+  }
+
   getFeed(): Observable<Post[]> {
     return this.http.get<Post[]>(`${this.apiUrl}/feed`, {headers: this.getHeaders()})
   }

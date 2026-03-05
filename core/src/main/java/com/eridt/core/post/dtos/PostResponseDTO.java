@@ -14,5 +14,6 @@ public record PostResponseDTO(Long id,
                               LocalDateTime createdAt,
                               long goodCounter,
                               long badCounter,
-                              long whatCounter) {
+                              long whatCounter,
+                              String imageUrl) {
 }
