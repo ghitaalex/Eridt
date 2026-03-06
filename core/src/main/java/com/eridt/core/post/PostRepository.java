@@ -10,4 +10,6 @@ public interface PostRepository extends JpaRepository<Post, Long> {
 
     @Query("select p from Post p join p.suberidt s join s.members m where m.userId = :userId ORDER BY p.createdAt DESC ")
     List<Post> getPersonalizedFeedForUser(Long userId);
+
+    List<Post> findByTitleContainingIgnoreCase(String name);
 }

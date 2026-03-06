@@ -14,7 +14,7 @@
   }
 
   @for (post of posts; track post.id) {
-    <div class="bg-white rounded-md shadow flex border border-gray-200 hover:border-gray-400 transition-colors cursor-pointer">
+    <div [routerLink]="['/e', post.suberidtId, 'comments', post.id]" class="bg-white rounded-md shadow flex border border-gray-200 hover:border-gray-400 transition-colors cursor-pointer">
 
       <div class="bg-gray-50 p-2 rounded-l-md flex flex-col items-center border-r border-gray-100 w-14 flex-shrink-0">
 
@@ -39,7 +39,7 @@
       <div class="p-3 pt-2 flex-1">
 
         <div class="flex items-center text-xs text-gray-500 mb-2 space-x-1">
-          <span class="font-bold text-gray-900 hover:underline">e/{{ post.suberidtName }}</span>
+          <a [routerLink]="['/e', post.suberidtId]" (click)="$event.stopPropagation()" class="font-bold text-gray-900 hover:underline">e/{{ post.suberidtName }}</a>
           <span>•</span>
           <span>Posted by u/{{ post.authorName }}</span>
           <span>•</span>
@@ -56,7 +56,7 @@
         }
 
         <div class="flex items-center space-x-1 text-xs font-bold text-gray-500">
-          <button [routerLink]="['/e', post.suberidtId, 'comments', post.id]" class="flex items-center space-x-1 hover:bg-gray-100 px-2 py-1.5 rounded transition-colors cursor-pointer">
+          <button [routerLink]="['/e', post.suberidtId, 'comments', post.id]" (click)="$event.stopPropagation()" class="flex items-center space-x-1 hover:bg-gray-100 px-2 py-1.5 rounded transition-colors cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
             <span>Comments</span>
           </button>

@@ -94,6 +94,32 @@ public class PostService {
         }).toList();
     }
 
+    public List<PostResponseDTO> findPost(String query) {
+        List<Post> posts = postRepository.findByTitleContainingIgnoreCase(query);
+
+        return posts.stream().map(post -> {
+
+            long good = reactionRepository.countByPostIdAndReactionType(post.getId(), ReactionType.GOOD);
+            long bad = reactionRepository.countByPostIdAndReactionType(post.getId(), ReactionType.BAD);
+            long what = reactionRepository.countByPostIdAndReactionType(post.getId(), ReactionType.WHAT);
+
+            return new PostResponseDTO(
+                    post.getId(),
+                    post.getTitle(),
+                    post.getContent(),
+                    post.getAuthorName(),
+                    post.getAuthorId(),
+                    post.getSuberidt().getName(),
+                    post.getSuberidt().getId(),
+                    post.getCreatedAt(),
+                    good,
+                    bad,
+                    what,
+                    post.getImageUrl()
+            );
+        }).toList();
+    }
+
     public String addReaction(ReactionRequestDTO reactionRequestDTO, Long postId, Long userId) {
         Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
         Optional<Reaction> existingReactionOpt = reactionRepository.findByPostIdAndUserId(postId, userId);

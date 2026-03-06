@@ -64,6 +64,19 @@ public class SuberidtService {
                 )).toList();
     }
 
+    public List<SuberidtResponseDTO> searchSuberidts(String query){
+        List<Suberidt> suberidts = repo.findByNameContainingIgnoreCase(query);
+        return suberidts.stream()
+                .map(suberidt -> new SuberidtResponseDTO(
+                        suberidt.getId(),
+                        suberidt.getName(),
+                        suberidt.getTopic(),
+                        suberidt.getOwnerName(),
+                        suberidt.getOwnerId(),
+                        membershipRepo.countBySuberidtId(suberidt.getId())
+                )).toList();
+    }
+
     public String joinOrLeaveSuberidt(Long suberidtId, Long userId) {
         Suberidt suberidt = repo.findById(suberidtId).orElseThrow(() -> new RuntimeException("Suberidt not found"));
 

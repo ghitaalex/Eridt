@@ -59,6 +59,12 @@ export class Suberidt {
     );
   }
 
+  searchCommunities(query: string): Observable<any[]> {
+    return this.http.get<any[]>(`http://localhost:8080/search/communities?q=${query}`, {
+      headers: this.getHeaders(),
+    });
+  }
+
   deleteSuberidt(id: number): Observable<string> {
     return this.http.delete<string>(`${this.apiUrl}/${id}`, {
       headers: this.getHeaders(),
