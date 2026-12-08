@@ -16,12 +16,6 @@ public class Suberidt {
     private String name;
     private String topic;
 
-    @Column(name = "owner_id")
-    private Long ownerId;
-
-    @Column(name = "owner_name")
-    private String ownerName;
-
     @OneToMany(mappedBy = "suberidt", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Post> posts= new ArrayList<>();
 
@@ -33,11 +27,9 @@ public class Suberidt {
 
     public Suberidt() {}
 
-    public Suberidt(String name, String topic, Long ownerId, String ownerName) {
+    public Suberidt(String name, String topic) {
         this.name = name;
         this.topic = topic;
-        this.ownerId = ownerId;
-        this.ownerName = ownerName;
     }
 
 
@@ -63,22 +55,6 @@ public class Suberidt {
 
     public void setTopic(String topic) {
         this.topic = topic;
-    }
-
-    public Long getOwnerId() {
-        return ownerId;
-    }
-
-    public void setOwnerId(Long ownerId) {
-        this.ownerId = ownerId;
-    }
-
-    public String getOwnerName() {
-        return ownerName;
-    }
-
-    public void setOwnerName(String ownerName) {
-        this.ownerName = ownerName;
     }
 
     public List<Post> getPosts() {

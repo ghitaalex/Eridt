@@ -1,5 +1,6 @@
 package com.eridt.core.post;
 
+import com.eridt.core.membership.SuberidtMembershipRepository;
 import com.eridt.core.post.dtos.PostRequestDTO;
 import com.eridt.core.post.dtos.PostResponseDTO;
 import com.eridt.core.reaction.*;
@@ -15,10 +16,13 @@ public class PostService {
     private final PostRepository postRepository;
     private final SuberidtRepository suberidtRepository;
     private final ReactionRepository reactionRepository;
-    public PostService(PostRepository postRepository, SuberidtRepository suberidtRepository, ReactionRepository reactionRepository) {
+    private final SuberidtMembershipRepository membershipRepository;
+    public PostService(PostRepository postRepository, SuberidtRepository suberidtRepository,
+                       ReactionRepository reactionRepository, SuberidtMembershipRepository membershipRepository) {
         this.postRepository = postRepository;
         this.suberidtRepository = suberidtRepository;
         this.reactionRepository = reactionRepository;
+        this.membershipRepository = membershipRepository;
     }
 
     public PostResponseDTO createPost(PostRequestDTO postRequestDTO, Long suberidtId, Long authorId, String authorName) {
@@ -62,7 +66,8 @@ public class PostService {
 
     public void deletePost(Long postId, Long requesterId) {
         Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
-        if (!post.getAuthorId().equals(requesterId) && !requesterId.equals(post.getSuberidt().getOwnerId())) {
+        if (!requesterId.equals(post.getAuthorId()) &&
+                !membershipRepository.existsBySuberidtIdAndUserIdAndOwnerTrue(post.getSuberidt().getId(), requesterId)) {
             throw new RuntimeException("You are not allowed to delete this post");
         }
         postRepository.delete(post);

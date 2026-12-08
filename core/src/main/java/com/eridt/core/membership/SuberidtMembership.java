@@ -2,6 +2,7 @@ package com.eridt.core.membership;
 
 import com.eridt.core.suberidt.Suberidt;
 import jakarta.persistence.*;
+import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
@@ -21,15 +22,24 @@ public class SuberidtMembership {
     @Column(name = "user_id", nullable = false)
     private Long userId;
 
+    @Column(name = "is_owner", nullable = false)
+    @ColumnDefault("false")
+    private boolean owner;
+
     @CreationTimestamp
     @Column(name = "joined_at")
     private LocalDateTime joinedAt;
 
     public SuberidtMembership() {}
 
-    public SuberidtMembership(Suberidt suberidt, Long userId) {
+    public SuberidtMembership(Suberidt suberidt, Long userId, boolean owner) {
         this.suberidt = suberidt;
         this.userId = userId;
+        this.owner = owner;
+    }
+
+    public boolean isOwner() {
+        return owner;
     }
 
     public Long getId() {

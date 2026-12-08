@@ -15,11 +15,11 @@
     </div>
 
     <div class="flex space-x-3">
-      <button (click)="toggleJoin()" [disabled]="isToggling"
+      <button (click)="toggleJoin()" [disabled]="isToggling || (currentUserId !== null && currentUserId === communityOwnerId)"
               class="text-white font-bold py-2 px-6 rounded-full transition-colors shadow-sm disabled:opacity-50"
               [class.bg-blue-500]="!isJoined" [class.hover:bg-blue-600]="!isJoined"
               [class.bg-gray-500]="isJoined" [class.hover:bg-gray-600]="isJoined">
-        {{ isJoined ? 'Leave' : 'Join' }}
+        {{ currentUserId !== null && currentUserId === communityOwnerId ? 'Owner' : isJoined ? 'Leave' : 'Join' }}
       </button>
 
       <a [routerLink]="['/e', communityId, 'submit']"

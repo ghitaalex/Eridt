@@ -2,6 +2,7 @@ package com.eridt.core.comment;
 
 import com.eridt.core.comment.dtos.CommentRequestDto;
 import com.eridt.core.comment.dtos.CommentResponseDTO;
+import com.eridt.core.membership.SuberidtMembershipRepository;
 import com.eridt.core.post.Post;
 import com.eridt.core.post.PostRepository;
 import com.eridt.core.reaction.*;
@@ -15,10 +16,13 @@ public class CommentService {
     private final CommentRepository commentRepository;
     private final PostRepository postRepository;
     private final ReactionRepository reactionRepository;
-    public CommentService(CommentRepository commentRepository, PostRepository postRepository,ReactionRepository reactionRepository) {
+    private final SuberidtMembershipRepository membershipRepository;
+    public CommentService(CommentRepository commentRepository, PostRepository postRepository,
+                          ReactionRepository reactionRepository, SuberidtMembershipRepository membershipRepository) {
         this.commentRepository = commentRepository;
         this.postRepository = postRepository;
         this.reactionRepository = reactionRepository;
+        this.membershipRepository = membershipRepository;
     }
 
     public CommentResponseDTO postComment(CommentRequestDto requestDto, Long postId, Long userId, String userName) {
@@ -70,8 +74,10 @@ public class CommentService {
 
     public void deleteComment(Long postId, Long commentId, Long requesterId) {
         Post post = postRepository.findById(postId).orElseThrow( () -> new RuntimeException("Post not found"));
-        Comment comment = commentRepository.findById(commentId).orElseThrow( () -> new RuntimeException("Comment not found"));
-        if (comment.getAuthorId() != requesterId && requesterId != post.getSuberidt().getOwnerId()) {
+        Comment comment = commentRepository.findByIdAndPostId(commentId, postId)
+                .orElseThrow(() -> new RuntimeException("Comment not found"));
+        if (!requesterId.equals(comment.getAuthorId()) &&
+                !membershipRepository.existsBySuberidtIdAndUserIdAndOwnerTrue(post.getSuberidt().getId(), requesterId)) {
             throw new RuntimeException("You are not allowed to delete this comment");
         }
         commentRepository.delete(comment);

@@ -26,7 +26,7 @@ public class SuberidtController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteSuberidt(@PathVariable Long suberidtId, @RequestHeader("X-Auth-User-Id") Long requesterId) {
+    public ResponseEntity<String> deleteSuberidt(@PathVariable("id") Long suberidtId, @RequestHeader("X-Auth-User-Id") Long requesterId) {
         suberidtService.deleteSuberidt(suberidtId, requesterId);
         return ResponseEntity.ok("Suberidt deleted successfully");
     }

@@ -5,7 +5,10 @@ import com.eridt.core.membership.SuberidtMembershipRepository;
 import com.eridt.core.suberidt.dtos.SuberidtRequestDTO;
 import com.eridt.core.suberidt.dtos.SuberidtResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -21,60 +24,47 @@ public class SuberidtService {
         this.membershipRepo = membershipRepo;
     }
 
+    @Transactional
     public SuberidtResponseDTO createSuberidt(SuberidtRequestDTO requestDTO, Long ownerId, String username) {
         if (repo.existsByName(requestDTO.name())) {
             throw new RuntimeException("Suberidt name already exists");
         }
 
-        Suberidt suberidt = new Suberidt();
-        suberidt.setOwnerId(ownerId);
-        suberidt.setName(requestDTO.name());
-        suberidt.setTopic(requestDTO.topic());
-        suberidt.setOwnerName(username);
-        Suberidt saved = repo.save(suberidt);
+        Suberidt saved = repo.save(new Suberidt(requestDTO.name(), requestDTO.topic()));
+        membershipRepo.save(new SuberidtMembership(saved, ownerId, true));
 
         return new SuberidtResponseDTO(
                 saved.getId(),
                 saved.getName(),
                 saved.getTopic(),
-                saved.getOwnerName(),
+                username,
                 ownerId,
-                0L
+                1L
         );
     }
 
     public void deleteSuberidt(Long id, Long requesterId) {
         Suberidt suberidt = repo.findById(id).orElseThrow(() -> new RuntimeException("Suberidt not found"));
-        if (!suberidt.getOwnerId().equals(requesterId)) {
+        if (!membershipRepo.existsBySuberidtIdAndUserIdAndOwnerTrue(id, requesterId)) {
             throw new RuntimeException("Suberidt owner id does not match");
         }
         repo.delete(suberidt);
     }
 
     public List<SuberidtResponseDTO> getAllSuberidts() {
-        List<Suberidt> suberidts = repo.findAll();
-        return suberidts.stream()
-                .map(suberidt -> new SuberidtResponseDTO(
-                suberidt.getId(),
-                suberidt.getName(),
-                suberidt.getTopic(),
-                suberidt.getOwnerName(),
-                suberidt.getOwnerId(),
-                        membershipRepo.countBySuberidtId(suberidt.getId())
-                )).toList();
+        return repo.findAll().stream().map(this::toResponse).toList();
     }
 
     public List<SuberidtResponseDTO> searchSuberidts(String query){
-        List<Suberidt> suberidts = repo.findByNameContainingIgnoreCase(query);
-        return suberidts.stream()
-                .map(suberidt -> new SuberidtResponseDTO(
-                        suberidt.getId(),
-                        suberidt.getName(),
-                        suberidt.getTopic(),
-                        suberidt.getOwnerName(),
-                        suberidt.getOwnerId(),
-                        membershipRepo.countBySuberidtId(suberidt.getId())
-                )).toList();
+        return repo.findByNameContainingIgnoreCase(query).stream().map(this::toResponse).toList();
+    }
+
+    private SuberidtResponseDTO toResponse(Suberidt suberidt) {
+        var owner = membershipRepo.findOwnerBySuberidtId(suberidt.getId());
+        return new SuberidtResponseDTO(suberidt.getId(), suberidt.getName(), suberidt.getTopic(),
+                owner.map(SuberidtMembershipRepository.CommunityOwner::getUsername).orElse(null),
+                owner.map(SuberidtMembershipRepository.CommunityOwner::getUserId).orElse(null),
+                membershipRepo.countBySuberidtId(suberidt.getId()));
     }
 
     public String joinOrLeaveSuberidt(Long suberidtId, Long userId) {
@@ -83,14 +73,15 @@ public class SuberidtService {
         Optional<SuberidtMembership> membership =  membershipRepo.findBySuberidtIdAndUserId(suberidtId, userId);
 
         if (membership.isPresent()) {
-            membershipRepo.delete(membership.get());
+            SuberidtMembership existing = membership.get();
+            if (existing.isOwner()) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "The community owner cannot leave");
+            }
+            membershipRepo.delete(existing);
             return "Successfully left " +  suberidt.getName();
         }
-        else {
-            SuberidtMembership membership1 = new SuberidtMembership(suberidt, userId);
-            membershipRepo.save(membership1);
-            return "Successfully joined " +  suberidt.getName();
-        }
+        membershipRepo.save(new SuberidtMembership(suberidt, userId, false));
+        return "Successfully joined " + suberidt.getName();
     }
 
     public Boolean checkStatusMembership(Long suberidtId, Long userId) {
